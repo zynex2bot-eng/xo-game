@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080718">
+  <title>XO Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="mute" class="btn ghost mute" type="button" aria-pressed="false">Sound on</button>
+
+  <main class="app">
+    <h1 class="logo"><span>XO</span> GAME</h1>
+
+    <dl class="scores">
+      <div class="you"><dt>Player wins</dt><dd id="score-win">0</dd></div>
+      <div><dt>Draws</dt><dd id="score-draw">0</dd></div>
+      <div class="bot"><dt>BOT wins</dt><dd id="score-loss">0</dd></div>
+    </dl>
+
+    <section id="menu" class="screen">
+      <p class="lead">You play X. The BOT plays O.</p>
+      <fieldset class="levels">
+        <legend>Choose difficulty</legend>
+        <label><input type="radio" name="level" value="easy"><span><b>Easy</b><small>Random moves</small></span></label>
+        <label><input type="radio" name="level" value="medium" checked><span><b>Medium</b><small>Sometimes slips</small></span></label>
+        <label><input type="radio" name="level" value="hard"><span><b>Hard</b><small>Unbeatable</small></span></label>
+      </fieldset>
+      <button id="start" class="btn primary" type="button">Start game</button>
+      <button id="reset" class="btn ghost" type="button">Reset scores</button>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <p id="status" class="status" role="status"></p>
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Tic Tac Toe board"></div>
+        <svg class="win-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <line id="win-line" pathLength="1"/>
+        </svg>
+        <div id="burst" class="burst" aria-hidden="true"></div>
+      </div>
+      <button id="again" class="btn primary" type="button" hidden>Play again</button>
+      <div class="row">
+        <button id="restart" class="btn ghost" type="button">Restart</button>
+        <button id="back" class="btn ghost" type="button">Main menu</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
